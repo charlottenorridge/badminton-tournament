@@ -223,6 +223,8 @@ input[type=text].name-in:focus{outline:2px solid var(--text3)}
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
+const canEdit = new URLSearchParams(window.location.search).get('edit') === 'admin';
+
 firebase.initializeApp({
   apiKey:"AIzaSyAstwA3Rrpnj-vO9Rmae5_rwugLlaVwtKk",
   authDomain:"bumps-badminton.firebaseapp.com",
@@ -260,10 +262,10 @@ ref.on('value', snap=>{
   setStatus('live','Live — syncing to all devices');
 }, ()=>setStatus('err','Connection lost — check internet'));
 
-const writeTeam=(k,v)=>ref.child('teams/'+k).set(v);
-const writeScore=(id,side,v)=>ref.child('scores/'+id+'/'+side).set(v===''?null:+v);
-const writeSemi=(id,side,v)=>ref.child('semiScores/'+id+'/'+side).set(v===''?null:+v);
-const writeFinal=(id,side,v)=>ref.child('finalScores/'+id+'/'+side).set(v===''?null:+v);
+const writeTeam=(k,v)=>{ if(canEdit) ref.child('teams/'+k).set(v); };
+const writeScore=(id,side,v)=>{ if(canEdit) ref.child('scores/'+id+'/'+side).set(v===''?null:+v); };
+const writeSemi=(id,side,v)=>{ if(canEdit) ref.child('semiScores/'+id+'/'+side).set(v===''?null:+v); };
+const writeFinal=(id,side,v)=>{ if(canEdit) ref.child('finalScores/'+id+'/'+side).set(v===''?null:+v); };
 
 function setEl(id,val){
   const el=document.getElementById(id);
@@ -365,6 +367,15 @@ function updateCert(){
 }
 
 renderStandings();
+
+if(!canEdit){
+  document.querySelectorAll('input').forEach(el=>{
+    el.disabled=true;
+    el.style.opacity='0.6';
+    el.style.cursor='not-allowed';
+  });
+  setStatus('','Spectator view — scores update live automatically');
+}
 </script>
 </body>
 </html>
