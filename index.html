@@ -3,141 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Badminton Tournament</title>
+<title>BUMPS Badminton Tournament</title>
 <style>
-  :root {
-    --bg: #ffffff;
-    --bg2: #f5f4f1;
-    --bg3: #eeede9;
-    --text: #1a1a18;
-    --text2: #5f5e5a;
-    --text3: #99988f;
-    --border: rgba(0,0,0,0.13);
-    --border2: rgba(0,0,0,0.25);
-    --warn-bg: #faeeda;
-    --warn-text: #854f0b;
-    --ok-bg: #d4f3e5;
-    --ok-text: #0a5c35;
-    --rad: 10px;
-    --rad-sm: 6px;
+:root {
+  --bg:#ffffff;--bg2:#f5f4f1;--bg3:#eeede9;
+  --text:#1a1a18;--text2:#5f5e5a;--text3:#99988f;
+  --border:rgba(0,0,0,0.13);--border2:rgba(0,0,0,0.25);
+  --warn-bg:#faeeda;--warn-text:#854f0b;
+  --ok-bg:#d4f3e5;--ok-text:#0a5c35;
+  --rad:10px;--rad-sm:6px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1c1a;--bg2:#272724;--bg3:#313130;
+    --text:#e8e7e2;--text2:#9e9d97;--text3:#6b6a65;
+    --border:rgba(255,255,255,0.12);--border2:rgba(255,255,255,0.22);
+    --warn-bg:#3d2500;--warn-text:#f5a623;
+    --ok-bg:#073d22;--ok-text:#4ade80;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1c1a;
-      --bg2: #272724;
-      --bg3: #313130;
-      --text: #e8e7e2;
-      --text2: #9e9d97;
-      --text3: #6b6a65;
-      --border: rgba(255,255,255,0.12);
-      --border2: rgba(255,255,255,0.22);
-      --warn-bg: #3d2500;
-      --warn-text: #f5a623;
-      --ok-bg: #073d22;
-      --ok-text: #4ade80;
-    }
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg3); color: var(--text); min-height: 100vh; }
-
-  /* Top nav between views */
-  .view-bar { display: flex; background: var(--bg); border-bottom: 0.5px solid var(--border2); position: sticky; top: 0; z-index: 10; }
-  .view-bar button { flex: 1; padding: 14px; background: none; border: none; border-bottom: 3px solid transparent; color: var(--text2); font-size: 14px; font-weight: 500; cursor: pointer; letter-spacing: .01em; }
-  .view-bar button.active { color: var(--text); border-bottom-color: var(--text); }
-
-  /* Sections */
-  .view { display: none; max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
-  .view.active { display: block; }
-
-  /* Inner tab nav */
-  nav { display: flex; border-bottom: 0.5px solid var(--border); margin-bottom: 1.25rem; overflow-x: auto; }
-  nav button { padding: 8px 11px; background: none; border: none; border-bottom: 2px solid transparent; color: var(--text2); cursor: pointer; font-size: 12px; white-space: nowrap; margin-bottom: -0.5px; }
-  nav button.active { color: var(--text); border-bottom-color: var(--text); font-weight: 500; }
-
-  .tab { display: none; }
-  .tab.active { display: block; }
-
-  /* Cards and layout */
-  .card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--rad); overflow: hidden; margin-bottom: 1rem; }
-  .card-hdr { padding: 9px 14px; background: var(--bg2); border-bottom: 0.5px solid var(--border); font-size: 13px; font-weight: 500; }
-  .pnote { background: var(--bg2); border-radius: var(--rad-sm); padding: 10px 12px; font-size: 13px; color: var(--text2); margin-bottom: 12px; }
-  .lmt { font-size: 11px; color: var(--text3); margin-bottom: 10px; }
-  .rh { font-size: 11px; font-weight: 500; color: var(--text2); letter-spacing: .05em; text-transform: uppercase; margin: 14px 0 6px; }
-  .rh:first-child { margin-top: 0; }
-  .sdiv { height: 1px; background: var(--border); margin: 16px 0; }
-  .gcat { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
-
-  /* Match card */
-  .mc { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--rad); padding: 9px 12px; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
-  .ct { font-size: 11px; color: var(--text3); white-space: nowrap; min-width: 48px; }
-  .tn { flex: 1; font-size: 13px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  input[type=number].si { width: 52px; text-align: center; font-size: 15px; font-weight: 500; padding: 4px; border: 0.5px solid var(--border2); border-radius: var(--rad-sm); background: var(--bg2); color: var(--text); }
-  input[type=number].si:focus { outline: 2px solid var(--text3); }
-  .vs { font-size: 11px; color: var(--text3); flex-shrink: 0; }
-  .wchip { display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: var(--rad-sm); margin-left: 4px; background: var(--ok-bg); color: var(--ok-text); font-weight: 500; }
-
-  /* Standings table */
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th { text-align: left; padding: 6px 14px; color: var(--text2); font-size: 11px; font-weight: 400; border-bottom: 0.5px solid var(--border); }
-  th:not(:first-child) { text-align: center; }
-  td { padding: 8px 14px; }
-  td:not(:first-child) { text-align: center; }
-  tr:not(:last-child) td { border-bottom: 0.5px solid var(--border); }
-  .rk { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; background: var(--bg2); color: var(--text2); }
-  .rk.top { background: var(--warn-bg); color: var(--warn-text); }
-
-  /* Setup */
-  .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
-  .sr2 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .lb { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; flex-shrink: 0; background: var(--bg2); color: var(--text2); border: 0.5px solid var(--border); }
-  input[type=text].name-in { flex: 1; font-size: 14px; padding: 6px 8px; border: 0.5px solid var(--border2); border-radius: var(--rad-sm); background: var(--bg2); color: var(--text); }
-  input[type=text].name-in:focus { outline: 2px solid var(--text3); }
-
-  /* Semi / Final match label */
-  .fl { font-size: 12px; font-weight: 500; color: var(--text2); margin: 0 0 5px; }
-
-  /* Certificate */
-  .cert-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 1.25rem; }
-  .cert-controls input { flex: 1; min-width: 140px; font-size: 14px; padding: 7px 10px; border: 0.5px solid var(--border2); border-radius: var(--rad-sm); background: var(--bg2); color: var(--text); }
-  .cert-controls input:focus { outline: 2px solid var(--text3); }
-  .cert-controls button { padding: 7px 16px; border: 0.5px solid var(--border2); border-radius: var(--rad-sm); background: var(--bg); color: var(--text); cursor: pointer; font-size: 13px; }
-  .cert-controls button:hover { background: var(--bg2); }
-
-  .cert-outer {
-    background: white;
-    color: #2c2c2a;
-    border: 0.5px solid var(--border2);
-    border-radius: var(--rad);
-    padding: 52px 48px 48px;
-    text-align: center;
-    max-width: 640px;
-    margin: 0 auto;
-    position: relative;
-  }
-  .cert-ob { position: absolute; inset: 9px; border: 1.5px solid #b4b2a9; border-radius: 8px; pointer-events: none; }
-  .cert-ib { position: absolute; inset: 14px; border: 0.5px solid #d3d1c7; border-radius: 5px; pointer-events: none; }
-  .cert-title { font-size: 22px; font-weight: 600; letter-spacing: .02em; color: #2c2c2a; margin-bottom: 4px; }
-  .cert-sub { font-size: 11px; color: #888780; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 22px; }
-  .cert-name { font-size: 28px; font-weight: 500; color: #2c2c2a; margin: 10px 0 14px; font-family: Georgia, 'Times New Roman', serif; border-bottom: 1px solid #d3d1c7; display: inline-block; padding-bottom: 4px; min-width: 220px; }
-  .cert-body { font-size: 14px; color: #5f5e5a; line-height: 1.9; margin-bottom: 8px; }
-  .cert-tname { font-size: 16px; font-weight: 600; color: #2c2c2a; }
-  .cert-date { font-size: 12px; color: #888780; margin: 10px 0 40px; }
-  .sig-row { display: flex; justify-content: space-around; }
-  .sig { display: inline-block; border-top: 1px solid #b4b2a9; width: 160px; padding-top: 6px; font-size: 11px; color: #888780; letter-spacing: .06em; text-transform: uppercase; }
-
-  @media print {
-    .view-bar, .cert-controls, nav { display: none !important; }
-    body { background: white; }
-    .view { display: block !important; max-width: 100%; padding: 0; }
-    #view-cert { display: block !important; }
-    #view-tracker { display: none !important; }
-    .cert-outer { border: none; box-shadow: none; }
-  }
-
-  @media (max-width: 480px) {
-    .setup-grid { grid-template-columns: 1fr; }
-    .view { padding: 14px 10px 40px; }
-  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);color:var(--text);min-height:100vh;padding-bottom:36px}
+.view-bar{display:flex;background:var(--bg);border-bottom:0.5px solid var(--border2);position:sticky;top:0;z-index:10}
+.view-bar button{flex:1;padding:14px;background:none;border:none;border-bottom:3px solid transparent;color:var(--text2);font-size:14px;font-weight:500;cursor:pointer}
+.view-bar button.active{color:var(--text);border-bottom-color:var(--text)}
+.view{display:none;max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.view.active{display:block}
+nav{display:flex;border-bottom:0.5px solid var(--border);margin-bottom:1.25rem;overflow-x:auto}
+nav button{padding:8px 11px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text2);cursor:pointer;font-size:12px;white-space:nowrap;margin-bottom:-0.5px}
+nav button.active{color:var(--text);border-bottom-color:var(--text);font-weight:500}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rad);overflow:hidden;margin-bottom:1rem}
+.card-hdr{padding:9px 14px;background:var(--bg2);border-bottom:0.5px solid var(--border);font-size:13px;font-weight:500}
+.pnote{background:var(--bg2);border-radius:var(--rad-sm);padding:10px 12px;font-size:13px;color:var(--text2);margin-bottom:12px}
+.lmt{font-size:11px;color:var(--text3);margin-bottom:10px}
+.rh{font-size:11px;font-weight:500;color:var(--text2);letter-spacing:.05em;text-transform:uppercase;margin:14px 0 6px}
+.rh:first-child{margin-top:0}
+.sdiv{height:1px;background:var(--border);margin:16px 0}
+.gcat{font-size:12px;color:var(--text2);margin-bottom:10px}
+.mc{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rad);padding:9px 12px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.ct{font-size:11px;color:var(--text3);white-space:nowrap;min-width:48px}
+.tn{flex:1;font-size:13px;font-weight:500;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input[type=number].si{width:52px;text-align:center;font-size:15px;font-weight:500;padding:4px;border:0.5px solid var(--border2);border-radius:var(--rad-sm);background:var(--bg2);color:var(--text)}
+input[type=number].si:focus{outline:2px solid var(--text3)}
+.vs{font-size:11px;color:var(--text3);flex-shrink:0}
+.wchip{display:none;font-size:10px;padding:1px 5px;border-radius:var(--rad-sm);margin-left:3px;background:var(--ok-bg);color:var(--ok-text);font-weight:500}
+.wchip.show{display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:6px 14px;color:var(--text2);font-size:11px;font-weight:400;border-bottom:0.5px solid var(--border)}
+th:not(:first-child){text-align:center}
+td{padding:8px 14px}
+td:not(:first-child){text-align:center}
+tr:not(:last-child) td{border-bottom:0.5px solid var(--border)}
+.rk{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;background:var(--bg2);color:var(--text2)}
+.rk.top{background:var(--warn-bg);color:var(--warn-text)}
+.sr2{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.lb{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;background:var(--bg2);color:var(--text2);border:0.5px solid var(--border)}
+input[type=text].name-in{flex:1;font-size:14px;padding:6px 8px;border:0.5px solid var(--border2);border-radius:var(--rad-sm);background:var(--bg2);color:var(--text)}
+input[type=text].name-in:focus{outline:2px solid var(--text3)}
+.fl{font-size:12px;font-weight:500;color:var(--text2);margin:0 0 5px}
+.mb14{margin-bottom:14px}
+.status-bar{position:fixed;bottom:0;left:0;right:0;padding:5px 16px;font-size:11px;text-align:center;color:var(--text3);background:var(--bg);border-top:0.5px solid var(--border)}
+.status-bar.live{color:var(--ok-text)}
+.status-bar.err{color:#e24b4a}
+.cert-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem}
+.cert-controls input{flex:1;min-width:140px;font-size:14px;padding:7px 10px;border:0.5px solid var(--border2);border-radius:var(--rad-sm);background:var(--bg2);color:var(--text)}
+.cert-controls button{padding:7px 16px;border:0.5px solid var(--border2);border-radius:var(--rad-sm);background:var(--bg);color:var(--text);cursor:pointer;font-size:13px}
+.cert-controls button:hover{background:var(--bg2)}
+.cert-outer{background:white;color:#2c2c2a;border:0.5px solid var(--border2);border-radius:var(--rad);padding:52px 48px 48px;text-align:center;max-width:640px;margin:0 auto;position:relative}
+.cert-ob{position:absolute;inset:9px;border:1.5px solid #b4b2a9;border-radius:8px;pointer-events:none}
+.cert-ib{position:absolute;inset:14px;border:0.5px solid #d3d1c7;border-radius:5px;pointer-events:none}
+.cert-title{font-size:22px;font-weight:600;letter-spacing:.02em;color:#2c2c2a;margin-bottom:4px}
+.cert-sub{font-size:11px;color:#888780;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}
+.cert-name{font-size:28px;font-weight:500;color:#2c2c2a;margin:10px 0 14px;font-family:Georgia,serif;border-bottom:1px solid #d3d1c7;display:inline-block;padding-bottom:4px;min-width:220px}
+.cert-body{font-size:14px;color:#5f5e5a;line-height:1.9;margin-bottom:8px}
+.cert-tname{font-size:16px;font-weight:600;color:#2c2c2a}
+.cert-date{font-size:12px;color:#888780;margin:10px 0 40px}
+.sig-row{display:flex;justify-content:space-around}
+.sig{display:inline-block;border-top:1px solid #b4b2a9;width:160px;padding-top:6px;font-size:11px;color:#888780;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:480px){.setup-grid{grid-template-columns:1fr!important}.view{padding:14px 10px 48px}}
+@media print{
+  .view-bar,.cert-controls,nav,.status-bar{display:none!important}
+  body{background:white}
+  .view{display:block!important;max-width:100%;padding:0}
+  #view-cert{display:block!important}
+  #view-tracker{display:none!important}
+  .cert-outer{border:none}
+}
 </style>
 </head>
 <body>
@@ -147,10 +99,9 @@
   <button onclick="showView('cert')">Certificates</button>
 </div>
 
-<!-- ===================== TRACKER ===================== -->
+<!-- ===== TRACKER ===== -->
 <div id="view-tracker" class="view active">
-
-  <nav>
+  <nav id="tnav">
     <button class="active" onclick="showTab('setup')">Setup</button>
     <button onclick="showTab('g1')">Group 1</button>
     <button onclick="showTab('g2')">Group 2</button>
@@ -160,64 +111,95 @@
   </nav>
 
   <div id="tab-setup" class="tab active">
-    <div class="pnote">Enter team or pair names first, then record scores in the group tabs. Standings and brackets update automatically.</div>
-    <div class="setup-grid">
+    <div class="pnote">Enter team names — they sync live to everyone viewing this page.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px" class="setup-grid">
       <div>
         <div style="font-size:12px;font-weight:500;color:var(--text2);margin-bottom:8px">Group 1</div>
-        <div id="sg1"></div>
+        <div class="sr2"><div class="lb">A</div><input class="name-in" id="ti-A" type="text" value="A" oninput="writeTeam('A',this.value)"></div>
+        <div class="sr2"><div class="lb">B</div><input class="name-in" id="ti-B" type="text" value="B" oninput="writeTeam('B',this.value)"></div>
+        <div class="sr2"><div class="lb">C</div><input class="name-in" id="ti-C" type="text" value="C" oninput="writeTeam('C',this.value)"></div>
+        <div class="sr2"><div class="lb">D</div><input class="name-in" id="ti-D" type="text" value="D" oninput="writeTeam('D',this.value)"></div>
       </div>
       <div>
         <div style="font-size:12px;font-weight:500;color:var(--text2);margin-bottom:8px">Group 2</div>
-        <div id="sg2"></div>
+        <div class="sr2"><div class="lb">E</div><input class="name-in" id="ti-E" type="text" value="E" oninput="writeTeam('E',this.value)"></div>
+        <div class="sr2"><div class="lb">F</div><input class="name-in" id="ti-F" type="text" value="F" oninput="writeTeam('F',this.value)"></div>
+        <div class="sr2"><div class="lb">G</div><input class="name-in" id="ti-G" type="text" value="G" oninput="writeTeam('G',this.value)"></div>
+        <div class="sr2"><div class="lb">H</div><input class="name-in" id="ti-H" type="text" value="H" oninput="writeTeam('H',this.value)"></div>
       </div>
     </div>
   </div>
 
   <div id="tab-g1" class="tab">
-    <div class="lmt">Score to 15 pts — each pair plays 3 matches</div>
-    <div id="gm1"></div>
+    <div class="lmt">Score to 15 pts</div>
+    <div class="rh">Round 1</div>
+    <div class="mc"><span class="ct">Court 1</span><span class="tn" id="mn-AB-1">A</span><input class="si" id="sc-AB-1" type="number" min="0" placeholder="–" oninput="writeScore('AB','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-AB-2" type="number" min="0" placeholder="–" oninput="writeScore('AB','s2',this.value)"><span class="tn" style="text-align:right" id="mn-AB-2">B</span></div>
+    <div class="mc"><span class="ct">Court 2</span><span class="tn" id="mn-CD-1">C</span><input class="si" id="sc-CD-1" type="number" min="0" placeholder="–" oninput="writeScore('CD','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-CD-2" type="number" min="0" placeholder="–" oninput="writeScore('CD','s2',this.value)"><span class="tn" style="text-align:right" id="mn-CD-2">D</span></div>
+    <div class="rh">Round 2</div>
+    <div class="mc"><span class="ct">Court 1</span><span class="tn" id="mn-AC-1">A</span><input class="si" id="sc-AC-1" type="number" min="0" placeholder="–" oninput="writeScore('AC','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-AC-2" type="number" min="0" placeholder="–" oninput="writeScore('AC','s2',this.value)"><span class="tn" style="text-align:right" id="mn-AC-2">C</span></div>
+    <div class="mc"><span class="ct">Court 2</span><span class="tn" id="mn-BD-1">B</span><input class="si" id="sc-BD-1" type="number" min="0" placeholder="–" oninput="writeScore('BD','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-BD-2" type="number" min="0" placeholder="–" oninput="writeScore('BD','s2',this.value)"><span class="tn" style="text-align:right" id="mn-BD-2">D</span></div>
+    <div class="rh">Round 3</div>
+    <div class="mc"><span class="ct">Court 1</span><span class="tn" id="mn-AD-1">A</span><input class="si" id="sc-AD-1" type="number" min="0" placeholder="–" oninput="writeScore('AD','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-AD-2" type="number" min="0" placeholder="–" oninput="writeScore('AD','s2',this.value)"><span class="tn" style="text-align:right" id="mn-AD-2">D</span></div>
+    <div class="mc"><span class="ct">Court 2</span><span class="tn" id="mn-BC-1">B</span><input class="si" id="sc-BC-1" type="number" min="0" placeholder="–" oninput="writeScore('BC','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-BC-2" type="number" min="0" placeholder="–" oninput="writeScore('BC','s2',this.value)"><span class="tn" style="text-align:right" id="mn-BC-2">C</span></div>
   </div>
 
   <div id="tab-g2" class="tab">
-    <div class="lmt">Score to 15 pts — each pair plays 3 matches</div>
-    <div id="gm2"></div>
+    <div class="lmt">Score to 15 pts</div>
+    <div class="rh">Round 1</div>
+    <div class="mc"><span class="ct">Court 3</span><span class="tn" id="mn-EF-1">E</span><input class="si" id="sc-EF-1" type="number" min="0" placeholder="–" oninput="writeScore('EF','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-EF-2" type="number" min="0" placeholder="–" oninput="writeScore('EF','s2',this.value)"><span class="tn" style="text-align:right" id="mn-EF-2">F</span></div>
+    <div class="mc"><span class="ct">Court 4</span><span class="tn" id="mn-GH-1">G</span><input class="si" id="sc-GH-1" type="number" min="0" placeholder="–" oninput="writeScore('GH','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-GH-2" type="number" min="0" placeholder="–" oninput="writeScore('GH','s2',this.value)"><span class="tn" style="text-align:right" id="mn-GH-2">H</span></div>
+    <div class="rh">Round 2</div>
+    <div class="mc"><span class="ct">Court 3</span><span class="tn" id="mn-EG-1">E</span><input class="si" id="sc-EG-1" type="number" min="0" placeholder="–" oninput="writeScore('EG','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-EG-2" type="number" min="0" placeholder="–" oninput="writeScore('EG','s2',this.value)"><span class="tn" style="text-align:right" id="mn-EG-2">G</span></div>
+    <div class="mc"><span class="ct">Court 4</span><span class="tn" id="mn-FH-1">F</span><input class="si" id="sc-FH-1" type="number" min="0" placeholder="–" oninput="writeScore('FH','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-FH-2" type="number" min="0" placeholder="–" oninput="writeScore('FH','s2',this.value)"><span class="tn" style="text-align:right" id="mn-FH-2">H</span></div>
+    <div class="rh">Round 3</div>
+    <div class="mc"><span class="ct">Court 3</span><span class="tn" id="mn-EH-1">E</span><input class="si" id="sc-EH-1" type="number" min="0" placeholder="–" oninput="writeScore('EH','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-EH-2" type="number" min="0" placeholder="–" oninput="writeScore('EH','s2',this.value)"><span class="tn" style="text-align:right" id="mn-EH-2">H</span></div>
+    <div class="mc"><span class="ct">Court 4</span><span class="tn" id="mn-FG-1">F</span><input class="si" id="sc-FG-1" type="number" min="0" placeholder="–" oninput="writeScore('FG','s1',this.value)"><span class="vs">vs</span><input class="si" id="sc-FG-2" type="number" min="0" placeholder="–" oninput="writeScore('FG','s2',this.value)"><span class="tn" style="text-align:right" id="mn-FG-2">G</span></div>
   </div>
 
   <div id="tab-standings" class="tab">
-    <div class="lmt">Ranked by points (win=2, loss=1), then score difference, then points scored.</div>
+    <div class="lmt">Win=2pts, Loss=1pt — tiebreak: score difference, then points scored.</div>
     <div id="stc"></div>
   </div>
 
   <div id="tab-semis" class="tab">
-    <div class="lmt">Score to 21 pts — teams auto-populate from standings</div>
-    <div id="smc"></div>
+    <div class="lmt">Score to 21 pts — brackets auto-fill from standings</div>
+    <div class="gcat">Courts 1 &amp; 2 — top 4 places</div>
+    <div class="mb14"><div class="fl">Semi-final 1 — Court 1</div>
+      <div class="mc"><span class="tn" id="sn-S1-1">Winner G1</span><span class="wchip" id="wc-S1-1">W</span><input class="si" id="ss-S1-1" type="number" min="0" placeholder="–" oninput="writeSemi('S1','s1',this.value)"><span class="vs">vs</span><input class="si" id="ss-S1-2" type="number" min="0" placeholder="–" oninput="writeSemi('S1','s2',this.value)"><span class="tn" style="text-align:right" id="sn-S1-2">2nd G2</span><span class="wchip" id="wc-S1-2">W</span></div></div>
+    <div class="mb14"><div class="fl">Semi-final 2 — Court 2</div>
+      <div class="mc"><span class="tn" id="sn-S2-1">Winner G2</span><span class="wchip" id="wc-S2-1">W</span><input class="si" id="ss-S2-1" type="number" min="0" placeholder="–" oninput="writeSemi('S2','s1',this.value)"><span class="vs">vs</span><input class="si" id="ss-S2-2" type="number" min="0" placeholder="–" oninput="writeSemi('S2','s2',this.value)"><span class="tn" style="text-align:right" id="sn-S2-2">2nd G1</span><span class="wchip" id="wc-S2-2">W</span></div></div>
+    <div class="sdiv"></div>
+    <div class="gcat">Courts 3 &amp; 4 — places 5–8</div>
+    <div class="mb14"><div class="fl">Semi-final 3 — Court 3</div>
+      <div class="mc"><span class="tn" id="sn-S3-1">3rd G1</span><span class="wchip" id="wc-S3-1">W</span><input class="si" id="ss-S3-1" type="number" min="0" placeholder="–" oninput="writeSemi('S3','s1',this.value)"><span class="vs">vs</span><input class="si" id="ss-S3-2" type="number" min="0" placeholder="–" oninput="writeSemi('S3','s2',this.value)"><span class="tn" style="text-align:right" id="sn-S3-2">4th G2</span><span class="wchip" id="wc-S3-2">W</span></div></div>
+    <div class="mb14"><div class="fl">Semi-final 4 — Court 4</div>
+      <div class="mc"><span class="tn" id="sn-S4-1">3rd G2</span><span class="wchip" id="wc-S4-1">W</span><input class="si" id="ss-S4-1" type="number" min="0" placeholder="–" oninput="writeSemi('S4','s1',this.value)"><span class="vs">vs</span><input class="si" id="ss-S4-2" type="number" min="0" placeholder="–" oninput="writeSemi('S4','s2',this.value)"><span class="tn" style="text-align:right" id="sn-S4-2">4th G1</span><span class="wchip" id="wc-S4-2">W</span></div></div>
   </div>
 
   <div id="tab-finals" class="tab">
     <div class="lmt">Score to 21 pts</div>
-    <div id="fnc"></div>
+    <div class="mb14"><div class="fl">Gold match — Court 1</div>
+      <div class="mc"><span class="tn" id="fn-F1-1">Winner SF1</span><span class="wchip" id="wc-F1-1">W</span><input class="si" id="fs-F1-1" type="number" min="0" placeholder="–" oninput="writeFinal('F1','s1',this.value)"><span class="vs">vs</span><input class="si" id="fs-F1-2" type="number" min="0" placeholder="–" oninput="writeFinal('F1','s2',this.value)"><span class="tn" style="text-align:right" id="fn-F1-2">Winner SF2</span><span class="wchip" id="wc-F1-2">W</span></div></div>
+    <div class="mb14"><div class="fl">Bronze match — Court 2</div>
+      <div class="mc"><span class="tn" id="fn-F2-1">Loser SF1</span><span class="wchip" id="wc-F2-1">W</span><input class="si" id="fs-F2-1" type="number" min="0" placeholder="–" oninput="writeFinal('F2','s1',this.value)"><span class="vs">vs</span><input class="si" id="fs-F2-2" type="number" min="0" placeholder="–" oninput="writeFinal('F2','s2',this.value)"><span class="tn" style="text-align:right" id="fn-F2-2">Loser SF2</span><span class="wchip" id="wc-F2-2">W</span></div></div>
+    <div class="sdiv"></div>
+    <div class="pnote">5th place: <span id="place5">TBD</span></div>
+    <div class="pnote" style="margin-top:8px">7th place: <span id="place7">TBD</span></div>
   </div>
-
 </div>
 
-<!-- ===================== CERTIFICATES ===================== -->
+<!-- ===== CERTIFICATES ===== -->
 <div id="view-cert" class="view">
-
   <div class="cert-controls">
     <input id="rname" type="text" placeholder="Participant name" onkeydown="if(event.key==='Enter')updateCert()">
-    <input id="tname" type="text" value="Badminton Doubles Tournament" placeholder="Tournament name" style="flex:1.5" onkeydown="if(event.key==='Enter')updateCert()">
+    <input id="tname" type="text" value="BUMPS Badminton Tournament" placeholder="Tournament name" style="flex:1.5" onkeydown="if(event.key==='Enter')updateCert()">
     <button onclick="updateCert()">Update</button>
     <button onclick="window.print()">Print</button>
   </div>
-
   <div class="cert-outer">
-    <div class="cert-ob"></div>
-    <div class="cert-ib"></div>
-
-    <svg width="52" height="64" viewBox="0 0 52 64" style="margin: 0 auto 18px; display: block;">
-      <circle cx="26" cy="13" r="11" fill="#BA7517"/>
-      <circle cx="26" cy="13" r="6.5" fill="#EF9F27"/>
-      <circle cx="26" cy="13" r="3" fill="#FAC775"/>
+    <div class="cert-ob"></div><div class="cert-ib"></div>
+    <svg width="52" height="64" viewBox="0 0 52 64" style="margin:0 auto 18px;display:block">
+      <circle cx="26" cy="13" r="11" fill="#BA7517"/><circle cx="26" cy="13" r="6.5" fill="#EF9F27"/><circle cx="26" cy="13" r="3" fill="#FAC775"/>
       <line x1="26" y1="24" x2="6"  y2="58" stroke="#B4B2A9" stroke-width="1.2" stroke-linecap="round"/>
       <line x1="26" y1="24" x2="12" y2="60" stroke="#B4B2A9" stroke-width="1.2" stroke-linecap="round"/>
       <line x1="26" y1="24" x2="19" y2="62" stroke="#B4B2A9" stroke-width="1.2" stroke-linecap="round"/>
@@ -227,183 +209,162 @@
       <line x1="26" y1="24" x2="46" y2="58" stroke="#B4B2A9" stroke-width="1.2" stroke-linecap="round"/>
       <ellipse cx="26" cy="57" rx="18" ry="5.5" fill="none" stroke="#B4B2A9" stroke-width="1.2"/>
     </svg>
-
     <div class="cert-title">Certificate of Participation</div>
     <div class="cert-sub">This is to certify that</div>
     <div class="cert-name" id="cert-name">Your Name Here</div>
-    <div class="cert-body">
-      participated in the<br>
-      <span class="cert-tname" id="cert-tname">Badminton Doubles Tournament</span>
-    </div>
+    <div class="cert-body">participated in the<br><span class="cert-tname" id="cert-tname">BUMPS Badminton Tournament</span></div>
     <div class="cert-date">22nd April 2026</div>
-    <div class="sig-row">
-      <div><div class="sig">Organiser</div></div>
-      <div><div class="sig">Date</div></div>
-    </div>
+    <div class="sig-row"><div><div class="sig">Organiser</div></div><div><div class="sig">Date</div></div></div>
   </div>
 </div>
 
+<div class="status-bar" id="status">Connecting to live database...</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
-const G1 = ['A','B','C','D'], G2 = ['E','F','G','H'];
-let teams = {};
-[...G1,...G2].forEach(l => teams[l] = l);
+firebase.initializeApp({
+  apiKey:"AIzaSyAstwA3Rrpnj-vO9Rmae5_rwugLlaVwtKk",
+  authDomain:"bumps-badminton.firebaseapp.com",
+  databaseURL:"https://bumps-badminton-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"bumps-badminton",
+  storageBucket:"bumps-badminton.firebasestorage.app",
+  messagingSenderId:"1053841830445",
+  appId:"1:1053841830445:web:87e4a9929eea659779fea4"
+});
+const db = firebase.database();
+const ref = db.ref('tournament');
 
-const g1M = [
-  {id:'AB',t1:'A',t2:'B',r:1,c:1},{id:'CD',t1:'C',t2:'D',r:1,c:2},
-  {id:'AC',t1:'A',t2:'C',r:2,c:1},{id:'BD',t1:'B',t2:'D',r:2,c:2},
-  {id:'AD',t1:'A',t2:'D',r:3,c:1},{id:'BC',t1:'B',t2:'C',r:3,c:2}
-];
-const g2M = [
-  {id:'EF',t1:'E',t2:'F',r:1,c:3},{id:'GH',t1:'G',t2:'H',r:1,c:4},
-  {id:'EG',t1:'E',t2:'G',r:2,c:3},{id:'FH',t1:'F',t2:'H',r:2,c:4},
-  {id:'EH',t1:'E',t2:'H',r:3,c:3},{id:'FG',t1:'F',t2:'G',r:3,c:4}
-];
+const G1=['A','B','C','D'], G2=['E','F','G','H'];
+const g1M=[{id:'AB',t1:'A',t2:'B'},{id:'CD',t1:'C',t2:'D'},{id:'AC',t1:'A',t2:'C'},{id:'BD',t1:'B',t2:'D'},{id:'AD',t1:'A',t2:'D'},{id:'BC',t1:'B',t2:'C'}];
+const g2M=[{id:'EF',t1:'E',t2:'F'},{id:'GH',t1:'G',t2:'H'},{id:'EG',t1:'E',t2:'G'},{id:'FH',t1:'F',t2:'H'},{id:'EH',t1:'E',t2:'H'},{id:'FG',t1:'F',t2:'G'}];
+const ALL_SCORES=['AB','CD','AC','BD','AD','BC','EF','GH','EG','FH','EH','FG'];
+const ALL_SEMIS=['S1','S2','S3','S4'];
+const ALL_FINALS=['F1','F2'];
 
-let gSc = {};
-[...g1M,...g2M].forEach(m => gSc[m.id] = {s1:null,s2:null});
-let sSc = {S1:{s1:null,s2:null},S2:{s1:null,s2:null},S3:{s1:null,s2:null},S4:{s1:null,s2:null}};
-let fSc = {F1:{s1:null,s2:null},F2:{s1:null,s2:null}};
+let teams={A:'A',B:'B',C:'C',D:'D',E:'E',F:'F',G:'G',H:'H'};
+let gSc={}, sSc={}, fSc={};
+ALL_SCORES.forEach(k=>gSc[k]={s1:null,s2:null});
+ALL_SEMIS.forEach(k=>sSc[k]={s1:null,s2:null});
+ALL_FINALS.forEach(k=>fSc[k]={s1:null,s2:null});
 
-const tn = k => teams[k] || k;
-const TABS = ['setup','g1','g2','standings','semis','finals'];
+const tn=k=>teams[k]||k;
 
-function showView(id) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.view-bar button').forEach((b,i) => b.classList.toggle('active', ['tracker','cert'][i] === id));
+ref.on('value', snap=>{
+  const d=snap.val()||{};
+  if(d.teams) Object.assign(teams,d.teams);
+  ALL_SCORES.forEach(k=>{ gSc[k]={s1:d.scores?.[k]?.s1??null,s2:d.scores?.[k]?.s2??null}; });
+  ALL_SEMIS.forEach(k=>{ sSc[k]={s1:d.semiScores?.[k]?.s1??null,s2:d.semiScores?.[k]?.s2??null}; });
+  ALL_FINALS.forEach(k=>{ fSc[k]={s1:d.finalScores?.[k]?.s1??null,s2:d.finalScores?.[k]?.s2??null}; });
+  syncUI();
+  setStatus('live','Live — syncing to all devices');
+}, ()=>setStatus('err','Connection lost — check internet'));
+
+const writeTeam=(k,v)=>ref.child('teams/'+k).set(v);
+const writeScore=(id,side,v)=>ref.child('scores/'+id+'/'+side).set(v===''?null:+v);
+const writeSemi=(id,side,v)=>ref.child('semiScores/'+id+'/'+side).set(v===''?null:+v);
+const writeFinal=(id,side,v)=>ref.child('finalScores/'+id+'/'+side).set(v===''?null:+v);
+
+function setEl(id,val){
+  const el=document.getElementById(id);
+  if(!el||el===document.activeElement) return;
+  if(el.tagName==='INPUT') el.value=val??'';
+  else el.textContent=val??'';
+}
+
+function setWC(id,s){
+  const done=s.s1!==null&&s.s2!==null;
+  const w=done?(s.s1>s.s2?1:s.s2>s.s1?2:0):0;
+  document.getElementById(id+'-1')?.classList.toggle('show',w===1);
+  document.getElementById(id+'-2')?.classList.toggle('show',w===2);
+}
+
+function syncUI(){
+  [...G1,...G2].forEach(k=>setEl('ti-'+k,teams[k]));
+  [...g1M,...g2M].forEach(m=>{
+    setEl('mn-'+m.id+'-1',tn(m.t1)); setEl('mn-'+m.id+'-2',tn(m.t2));
+    setEl('sc-'+m.id+'-1',gSc[m.id].s1); setEl('sc-'+m.id+'-2',gSc[m.id].s2);
+  });
+  renderStandings();
+  const {g1,g2}=getSt();
+  const [wg1,p2g1,p3g1,p4g1]=g1.map(x=>x.k);
+  const [wg2,p2g2,p3g2,p4g2]=g2.map(x=>x.k);
+  const sMap={S1:[wg1,p2g2],S2:[wg2,p2g1],S3:[p3g1,p4g2],S4:[p3g2,p4g1]};
+  Object.entries(sMap).forEach(([id,[tk1,tk2]])=>{
+    setEl('sn-'+id+'-1',tn(tk1||'?')); setEl('sn-'+id+'-2',tn(tk2||'?'));
+    setEl('ss-'+id+'-1',sSc[id].s1); setEl('ss-'+id+'-2',sSc[id].s2);
+    setWC('wc-'+id,sSc[id]);
+  });
+  const sw=(sc,a,b)=>sc.s1===null||sc.s2===null?null:sc.s1>sc.s2?a:sc.s2>sc.s1?b:null;
+  const sl=(sc,a,b)=>sc.s1===null||sc.s2===null?null:sc.s1>sc.s2?b:sc.s2>sc.s1?a:null;
+  const wsm1=sw(sSc.S1,wg1,p2g2),wsm2=sw(sSc.S2,wg2,p2g1);
+  const lsm1=sl(sSc.S1,wg1,p2g2),lsm2=sl(sSc.S2,wg2,p2g1);
+  const wsm3=sw(sSc.S3,p3g1,p4g2),wsm4=sw(sSc.S4,p3g2,p4g1);
+  const lsm3=sl(sSc.S3,p3g1,p4g2),lsm4=sl(sSc.S4,p3g2,p4g1);
+  const n=k=>k?tn(k):'?';
+  setEl('fn-F1-1',n(wsm1)); setEl('fn-F1-2',n(wsm2));
+  setEl('fn-F2-1',n(lsm1)); setEl('fn-F2-2',n(lsm2));
+  setEl('fs-F1-1',fSc.F1.s1); setEl('fs-F1-2',fSc.F1.s2);
+  setEl('fs-F2-1',fSc.F2.s1); setEl('fs-F2-2',fSc.F2.s2);
+  setWC('wc-F1',fSc.F1); setWC('wc-F2',fSc.F2);
+  setEl('place5',n(wsm3)+' vs '+n(wsm4));
+  setEl('place7',n(lsm3)+' vs '+n(lsm4));
+}
+
+function calcSt(matches,keys){
+  const st={};
+  keys.forEach(k=>st[k]={w:0,l:0,pts:0,sc:0,cc:0});
+  matches.forEach(({t1,t2,id})=>{
+    const s=gSc[id];
+    if(s.s1===null||s.s2===null) return;
+    st[t1].sc+=s.s1;st[t1].cc+=s.s2;st[t2].sc+=s.s2;st[t2].cc+=s.s1;
+    if(s.s1>s.s2){st[t1].w++;st[t1].pts+=2;st[t2].l++;st[t2].pts+=1;}
+    else if(s.s2>s.s1){st[t2].w++;st[t2].pts+=2;st[t1].l++;st[t1].pts+=1;}
+    else{st[t1].pts+=1;st[t2].pts+=1;}
+  });
+  return [...keys].sort((a,b)=>{
+    if(st[b].pts!==st[a].pts) return st[b].pts-st[a].pts;
+    const da=st[a].sc-st[a].cc,db=st[b].sc-st[b].cc;
+    if(db!==da) return db-da;
+    return st[b].sc-st[a].sc;
+  }).map((k,i)=>({k,rank:i+1,...st[k]}));
+}
+
+function getSt(){return{g1:calcSt(g1M,G1),g2:calcSt(g2M,G2)};}
+
+function renderStandings(){
+  const{g1,g2}=getSt();
+  const tbl=(title,st)=>`<div class="card"><div class="card-hdr">${title}</div><table><thead><tr><th>#</th><th>Team</th><th>Pts</th><th>W/L</th><th>+/−</th></tr></thead><tbody>${st.map((s,i)=>`<tr><td><span class="rk${i<2?' top':''}">${i+1}</span></td><td${i<2?' style="font-weight:500"':''}>${tn(s.k)}</td><td>${s.pts}</td><td>${s.w}–${s.l}</td><td>${s.sc-s.cc>=0?'+':''}${s.sc-s.cc}</td></tr>`).join('')}</tbody></table></div>`;
+  document.getElementById('stc').innerHTML=tbl('Group 1',g1)+tbl('Group 2',g2);
+}
+
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.view-bar button').forEach((b,i)=>b.classList.toggle('active',['tracker','cert'][i]===id));
   document.getElementById('view-'+id).classList.add('active');
 }
 
-function showTab(id) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach((b,i) => b.classList.toggle('active', TABS[i] === id));
+const TABS=['setup','g1','g2','standings','semis','finals'];
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#tnav button').forEach((b,i)=>b.classList.toggle('active',TABS[i]===id));
   document.getElementById('tab-'+id).classList.add('active');
-  if (id === 'g1' || id === 'g2') renderMatches();
-  if (id === 'standings') renderStandings();
-  if (id === 'semis') renderSemis();
-  if (id === 'finals') renderFinals();
 }
 
-function setupSetup() {
-  [[G1,'sg1'],[G2,'sg2']].forEach(([keys,elId]) => {
-    const el = document.getElementById(elId);
-    keys.forEach(l => {
-      const d = document.createElement('div');
-      d.className = 'sr2';
-      d.innerHTML = `<div class="lb">${l}</div><input class="name-in" type="text" value="${l}" placeholder="Team name" oninput="teams['${l}']=this.value">`;
-      el.appendChild(d);
-    });
-  });
+function setStatus(cls,msg){
+  const el=document.getElementById('status');
+  el.className='status-bar '+cls;
+  el.textContent=msg;
 }
 
-function renderMatches() {
-  [[g1M,'gm1'],[g2M,'gm2']].forEach(([matches,elId]) => {
-    const el = document.getElementById(elId);
-    el.innerHTML = '';
-    let curR = null;
-    matches.forEach(m => {
-      if (m.r !== curR) {
-        curR = m.r;
-        const h = document.createElement('div');
-        h.className = 'rh';
-        h.textContent = 'Round ' + m.r;
-        el.appendChild(h);
-      }
-      const s = gSc[m.id];
-      const d = document.createElement('div');
-      d.className = 'mc';
-      d.innerHTML = `<span class="ct">Court ${m.c}</span><span class="tn">${tn(m.t1)}</span><input class="si" type="number" min="0" max="21" value="${s.s1 ?? ''}" placeholder="–" oninput="gSc['${m.id}'].s1=this.value===''?null:+this.value"><span class="vs">vs</span><input class="si" type="number" min="0" max="21" value="${s.s2 ?? ''}" placeholder="–" oninput="gSc['${m.id}'].s2=this.value===''?null:+this.value"><span class="tn" style="text-align:right">${tn(m.t2)}</span>`;
-      el.appendChild(d);
-    });
-  });
+function updateCert(){
+  const n=document.getElementById('rname').value.trim();
+  const t=document.getElementById('tname').value.trim();
+  if(n) document.getElementById('cert-name').textContent=n;
+  if(t) document.getElementById('cert-tname').textContent=t;
 }
 
-function calcSt(matches, keys) {
-  const st = {};
-  keys.forEach(k => st[k] = {w:0,l:0,pts:0,sc:0,cc:0});
-  matches.forEach(({t1,t2,id}) => {
-    const s = gSc[id];
-    if (s.s1 === null || s.s2 === null) return;
-    st[t1].sc += s.s1; st[t1].cc += s.s2;
-    st[t2].sc += s.s2; st[t2].cc += s.s1;
-    if (s.s1 > s.s2) { st[t1].w++; st[t1].pts += 2; st[t2].l++; st[t2].pts += 1; }
-    else if (s.s2 > s.s1) { st[t2].w++; st[t2].pts += 2; st[t1].l++; st[t1].pts += 1; }
-    else { st[t1].pts += 1; st[t2].pts += 1; }
-  });
-  return [...keys].sort((a,b) => {
-    if (st[b].pts !== st[a].pts) return st[b].pts - st[a].pts;
-    const da = st[a].sc - st[a].cc, db = st[b].sc - st[b].cc;
-    if (db !== da) return db - da;
-    return st[b].sc - st[a].sc;
-  }).map((k,i) => ({k, rank:i+1, ...st[k]}));
-}
-
-function stHTML(title, st) {
-  return `<div class="card"><div class="card-hdr">${title}</div><table><thead><tr><th>#</th><th>Team</th><th>Pts</th><th>W/L</th><th>+/−</th></tr></thead><tbody>${st.map((s,i) => `<tr><td><span class="rk${i < 2 ? ' top' : ''}">${i+1}</span></td><td${i < 2 ? ' style="font-weight:500"' : ''}>${tn(s.k)}</td><td>${s.pts}</td><td>${s.w}–${s.l}</td><td>${s.sc - s.cc >= 0 ? '+' : ''}${s.sc - s.cc}</td></tr>`).join('')}</tbody></table></div>`;
-}
-
-function renderStandings() {
-  document.getElementById('stc').innerHTML = stHTML('Group 1', calcSt(g1M, G1)) + stHTML('Group 2', calcSt(g2M, G2));
-}
-
-function getSt() { return {g1: calcSt(g1M, G1), g2: calcSt(g2M, G2)}; }
-
-function smCard(id, label, tk1, tk2) {
-  const s = sSc[id];
-  const n1 = tn(tk1 || '?'), n2 = tn(tk2 || '?');
-  const done = s.s1 !== null && s.s2 !== null;
-  const w = done ? (s.s1 > s.s2 ? n1 : s.s2 > s.s1 ? n2 : null) : null;
-  return `<div style="margin-bottom:14px"><div class="fl">${label}</div><div class="mc"><span class="tn">${n1}${w === n1 ? '<span class="wchip">W</span>' : ''}</span><input class="si" type="number" min="0" value="${s.s1 ?? ''}" placeholder="–" oninput="sSc['${id}'].s1=this.value===''?null:+this.value"><span class="vs">vs</span><input class="si" type="number" min="0" value="${s.s2 ?? ''}" placeholder="–" oninput="sSc['${id}'].s2=this.value===''?null:+this.value"><span class="tn" style="text-align:right">${n2}${w === n2 ? '<span class="wchip">W</span>' : ''}</span></div></div>`;
-}
-
-function fCard(id, label, n1, n2) {
-  const s = fSc[id];
-  const done = s.s1 !== null && s.s2 !== null;
-  const w = done ? (s.s1 > s.s2 ? n1 : s.s2 > s.s1 ? n2 : null) : null;
-  return `<div style="margin-bottom:14px"><div class="fl">${label}</div><div class="mc"><span class="tn">${n1}${w === n1 ? '<span class="wchip">W</span>' : ''}</span><input class="si" type="number" min="0" value="${s.s1 ?? ''}" placeholder="–" oninput="fSc['${id}'].s1=this.value===''?null:+this.value"><span class="vs">vs</span><input class="si" type="number" min="0" value="${s.s2 ?? ''}" placeholder="–" oninput="fSc['${id}'].s2=this.value===''?null:+this.value"><span class="tn" style="text-align:right">${n2}${w === n2 ? '<span class="wchip">W</span>' : ''}</span></div></div>`;
-}
-
-function renderSemis() {
-  const {g1,g2} = getSt();
-  const [wg1,p2g1,p3g1,p4g1] = g1.map(x => x.k);
-  const [wg2,p2g2,p3g2,p4g2] = g2.map(x => x.k);
-  document.getElementById('smc').innerHTML =
-    '<div class="gcat">Courts 1 &amp; 2 — top 4 places</div>' +
-    smCard('S1','Semi-final 1 — Court 1', wg1, p2g2) +
-    smCard('S2','Semi-final 2 — Court 2', wg2, p2g1) +
-    '<div class="sdiv"></div><div class="gcat">Courts 3 &amp; 4 — places 5–8</div>' +
-    smCard('S3','Semi-final 3 — Court 3', p3g1, p4g2) +
-    smCard('S4','Semi-final 4 — Court 4', p3g2, p4g1);
-}
-
-const sw = (sc,a,b) => sc.s1===null||sc.s2===null ? null : sc.s1>sc.s2 ? a : sc.s2>sc.s1 ? b : null;
-const sl = (sc,a,b) => sc.s1===null||sc.s2===null ? null : sc.s1>sc.s2 ? b : sc.s2>sc.s1 ? a : null;
-
-function renderFinals() {
-  const {g1,g2} = getSt();
-  const [wg1,p2g1,p3g1,p4g1] = g1.map(x => x.k);
-  const [wg2,p2g2,p3g2,p4g2] = g2.map(x => x.k);
-  const wsm1=sw(sSc.S1,wg1,p2g2), wsm2=sw(sSc.S2,wg2,p2g1);
-  const lsm1=sl(sSc.S1,wg1,p2g2), lsm2=sl(sSc.S2,wg2,p2g1);
-  const wsm3=sw(sSc.S3,p3g1,p4g2), wsm4=sw(sSc.S4,p3g2,p4g1);
-  const lsm3=sl(sSc.S3,p3g1,p4g2), lsm4=sl(sSc.S4,p3g2,p4g1);
-  const n = k => k ? tn(k) : '?';
-  document.getElementById('fnc').innerHTML =
-    fCard('F1','Gold match — Court 1', n(wsm1), n(wsm2)) +
-    fCard('F2','Bronze match — Court 2', n(lsm1), n(lsm2)) +
-    '<div class="sdiv"></div>' +
-    `<div class="pnote">5th place: ${n(wsm3)} vs ${n(wsm4)}</div>` +
-    `<div class="pnote" style="margin-top:8px">7th place: ${n(lsm3)} vs ${n(lsm4)}</div>`;
-}
-
-function updateCert() {
-  const name = document.getElementById('rname').value.trim();
-  const tname = document.getElementById('tname').value.trim();
-  if (name) document.getElementById('cert-name').textContent = name;
-  if (tname) document.getElementById('cert-tname').textContent = tname;
-}
-
-setupSetup();
-renderMatches();
+renderStandings();
 </script>
 </body>
 </html>
