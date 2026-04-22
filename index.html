@@ -183,8 +183,10 @@ input[type=text].name-in:focus{outline:2px solid var(--text3)}
     <div class="mb14"><div class="fl">Bronze match — Court 2</div>
       <div class="mc"><span class="tn" id="fn-F2-1">Loser SF1</span><span class="wchip" id="wc-F2-1">W</span><input class="si" id="fs-F2-1" type="number" min="0" placeholder="–" oninput="writeFinal('F2','s1',this.value)"><span class="vs">vs</span><input class="si" id="fs-F2-2" type="number" min="0" placeholder="–" oninput="writeFinal('F2','s2',this.value)"><span class="tn" style="text-align:right" id="fn-F2-2">Loser SF2</span><span class="wchip" id="wc-F2-2">W</span></div></div>
     <div class="sdiv"></div>
-    <div class="pnote">5th place: <span id="place5">TBD</span></div>
-    <div class="pnote" style="margin-top:8px">7th place: <span id="place7">TBD</span></div>
+    <div class="mb14"><div class="fl">5th place match — Court 3</div>
+      <div class="mc"><span class="tn" id="fn-F3-1">Winner SF3</span><span class="wchip" id="wc-F3-1">W</span><input class="si" id="fs-F3-1" type="number" min="0" placeholder="–" oninput="writeFinal('F3','s1',this.value)"><span class="vs">vs</span><input class="si" id="fs-F3-2" type="number" min="0" placeholder="–" oninput="writeFinal('F3','s2',this.value)"><span class="tn" style="text-align:right" id="fn-F3-2">Winner SF4</span><span class="wchip" id="wc-F3-2">W</span></div></div>
+    <div class="mb14"><div class="fl">7th place match — Court 4</div>
+      <div class="mc"><span class="tn" id="fn-F4-1">Loser SF3</span><span class="wchip" id="wc-F4-1">W</span><input class="si" id="fs-F4-1" type="number" min="0" placeholder="–" oninput="writeFinal('F4','s1',this.value)"><span class="vs">vs</span><input class="si" id="fs-F4-2" type="number" min="0" placeholder="–" oninput="writeFinal('F4','s2',this.value)"><span class="tn" style="text-align:right" id="fn-F4-2">Loser SF4</span><span class="wchip" id="wc-F4-2">W</span></div></div>
   </div>
 </div>
 
@@ -242,7 +244,7 @@ const g1M=[{id:'AB',t1:'A',t2:'B'},{id:'CD',t1:'C',t2:'D'},{id:'AC',t1:'A',t2:'C
 const g2M=[{id:'EF',t1:'E',t2:'F'},{id:'GH',t1:'G',t2:'H'},{id:'EG',t1:'E',t2:'G'},{id:'FH',t1:'F',t2:'H'},{id:'EH',t1:'E',t2:'H'},{id:'FG',t1:'F',t2:'G'}];
 const ALL_SCORES=['AB','CD','AC','BD','AD','BC','EF','GH','EG','FH','EH','FG'];
 const ALL_SEMIS=['S1','S2','S3','S4'];
-const ALL_FINALS=['F1','F2'];
+const ALL_FINALS=['F1','F2','F3','F4'];
 
 let teams={A:'A',B:'B',C:'C',D:'D',E:'E',F:'F',G:'G',H:'H'};
 let gSc={}, sSc={}, fSc={};
@@ -306,11 +308,14 @@ function syncUI(){
   const n=k=>k?tn(k):'?';
   setEl('fn-F1-1',n(wsm1)); setEl('fn-F1-2',n(wsm2));
   setEl('fn-F2-1',n(lsm1)); setEl('fn-F2-2',n(lsm2));
+  setEl('fn-F3-1',n(wsm3)); setEl('fn-F3-2',n(wsm4));
+  setEl('fn-F4-1',n(lsm3)); setEl('fn-F4-2',n(lsm4));
   setEl('fs-F1-1',fSc.F1.s1); setEl('fs-F1-2',fSc.F1.s2);
   setEl('fs-F2-1',fSc.F2.s1); setEl('fs-F2-2',fSc.F2.s2);
+  setEl('fs-F3-1',fSc.F3.s1); setEl('fs-F3-2',fSc.F3.s2);
+  setEl('fs-F4-1',fSc.F4.s1); setEl('fs-F4-2',fSc.F4.s2);
   setWC('wc-F1',fSc.F1); setWC('wc-F2',fSc.F2);
-  setEl('place5',n(wsm3)+' vs '+n(wsm4));
-  setEl('place7',n(lsm3)+' vs '+n(lsm4));
+  setWC('wc-F3',fSc.F3); setWC('wc-F4',fSc.F4);
 }
 
 function calcSt(matches,keys){
